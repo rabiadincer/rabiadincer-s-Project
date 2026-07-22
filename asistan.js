@@ -1,9 +1,11 @@
 // Akıllı Asistan Arka Plan Karar Motoru
 const { createClient } = require('@supabase/supabase-js');
 
-// Supabase Bağlantısı
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_KEY;
+// Supabase Bağlantısı (URL ve Key temizleme eklendi)
+const rawUrl = process.env.SUPABASE_URL || '';
+const SUPABASE_URL = rawUrl.trim().replace(/\/+$/, '');
+const SUPABASE_KEY = (process.env.SUPABASE_KEY || '').trim();
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function asistanRaporla() {
